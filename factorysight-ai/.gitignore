@@ -1,0 +1,8 @@
+backend/.venv/
+backend/app/sample_data/factorysight.db
+backend/app/sample_data/snapshots/
+frontend/dist/
+frontend/node_modules/
+__pycache__/
+*.pyc
+.DS_Store

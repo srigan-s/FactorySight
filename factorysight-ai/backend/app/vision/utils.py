@@ -7,7 +7,7 @@ import numpy as np
 
 
 def frame_to_data_url(frame: np.ndarray) -> str:
-    ok, buffer = cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), 82])
+    ok, buffer = cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), 72])
     if not ok:
         raise ValueError("Could not encode frame")
     encoded = base64.b64encode(buffer).decode("ascii")

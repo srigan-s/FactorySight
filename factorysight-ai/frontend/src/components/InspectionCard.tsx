@@ -23,10 +23,10 @@ export default function InspectionCard({ inspection }: Props) {
       <section className="rounded-md border border-factory-line bg-white p-5 shadow-panel">
         <p className="text-sm font-medium text-slate-500">Awaiting inspection result</p>
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm text-slate-500">
-          <Metric label="Width" value="--" />
-          <Metric label="Height" value="--" />
-          <Metric label="Holes" value="--" />
-          <Metric label="Rotation" value="--" />
+        <Metric label="Part width" value="--" />
+        <Metric label="Part height" value="--" />
+          <Metric label="Center X" value="--" />
+          <Metric label="Center Y" value="--" />
         </div>
       </section>
     );
@@ -51,10 +51,10 @@ export default function InspectionCard({ inspection }: Props) {
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <Metric label="Width" value={formatMm(inspection.measurements.width_mm)} />
-        <Metric label="Height" value={formatMm(inspection.measurements.height_mm)} />
-        <Metric label="Holes" value={inspection.measurements.hole_count.toString()} />
-        <Metric label="Rotation" value={formatDegrees(inspection.measurements.rotation_deg)} />
+        <Metric label="Part width" value={formatMm(inspection.measurements.width_mm)} />
+        <Metric label="Part height" value={formatMm(inspection.measurements.height_mm)} />
+        <Metric label="Center X" value={formatPixel(inspection.measurements.centroid_x)} />
+        <Metric label="Center Y" value={formatPixel(inspection.measurements.centroid_y)} />
       </div>
 
       <div className="mt-5 rounded-md bg-slate-50 p-3">
@@ -65,7 +65,7 @@ export default function InspectionCard({ inspection }: Props) {
         <div className="flex flex-wrap gap-2">
           {inspection.defects.length === 0 ? (
             <span className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
-              no defects
+              checks passed
             </span>
           ) : (
             inspection.defects.map((defect) => (
@@ -93,6 +93,6 @@ function formatMm(value: number | null) {
   return value === null ? "--" : `${value.toFixed(1)} mm`;
 }
 
-function formatDegrees(value: number | null) {
-  return value === null ? "--" : `${value.toFixed(1)} deg`;
+function formatPixel(value: number | null) {
+  return value === null ? "--" : value.toString();
 }

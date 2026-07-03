@@ -5,7 +5,9 @@ export default {
     extend: {
       colors: {
         factory: {
-          ink: "#111827",
+          ink: "#101827",
+          navy: "#17345f",
+          blue: "#1c4f8f",
           panel: "#f7f8fa",
           line: "#d7dde5",
           steel: "#4b5563",

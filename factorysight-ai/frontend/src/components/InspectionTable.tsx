@@ -19,8 +19,8 @@ export default function InspectionTable({ inspections }: Props) {
             <tr>
               <th className="px-4 py-3">Time</th>
               <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3">Measurements</th>
-              <th className="px-4 py-3">Defects</th>
+              <th className="px-4 py-3">Part</th>
+              <th className="px-4 py-3">Checks</th>
               <th className="px-4 py-3 text-right">Cycle</th>
             </tr>
           </thead>
@@ -38,8 +38,9 @@ export default function InspectionTable({ inspections }: Props) {
                   </span>
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-slate-600">
-                  W {formatNumber(inspection.measurements.width_mm)} mm / H{" "}
-                  {formatNumber(inspection.measurements.height_mm)} mm / {inspection.measurements.hole_count} holes
+                  W {formatNumber(inspection.measurements.width_mm)} / H{" "}
+                  {formatNumber(inspection.measurements.height_mm)} / center{" "}
+                  {inspection.measurements.centroid_x ?? "--"}, {inspection.measurements.centroid_y ?? "--"}
                 </td>
                 <td className="px-4 py-3 text-slate-600">
                   {inspection.defects.length ? inspection.defects.join(", ").replaceAll("_", " ") : "none"}

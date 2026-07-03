@@ -106,7 +106,7 @@ export default function LiveInspection() {
     if (running) {
       timerRef.current = window.setInterval(() => {
         void loadFrame(false);
-      }, 900);
+      }, 250);
     }
     return () => {
       if (timerRef.current) {
@@ -142,7 +142,7 @@ export default function LiveInspection() {
         <section className="rounded-md border border-factory-line bg-white p-4 shadow-panel">
           <div className="mb-3">
             <h2 className="text-base font-semibold text-factory-ink">Demo part queue</h2>
-            <p className="text-sm text-slate-500">Click through these virtual parts like an inspection bin.</p>
+            <p className="text-sm text-slate-500">Click through simulated workpieces that show pass, fail, and review outcomes.</p>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             {demoSamples.map((sample) => (
@@ -161,7 +161,9 @@ export default function LiveInspection() {
                     className={`rounded-md px-2 py-1 text-xs font-semibold ${
                       sample.expected_status === "PASS"
                         ? "bg-emerald-100 text-emerald-800"
-                        : "bg-red-100 text-red-800"
+                        : sample.expected_status === "REVIEW"
+                          ? "bg-amber-100 text-amber-800"
+                          : "bg-red-100 text-red-800"
                     }`}
                   >
                     {sample.expected_status}

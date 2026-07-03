@@ -16,7 +16,7 @@ from app.vision.webcam import WebcamStream
 
 
 app = FastAPI(
-    title="FactorySight AI",
+    title="Martinrea FactorySight QA",
     description="Real-time webcam computer vision classifier for factory quality inspection.",
     version="1.0.0",
 )
@@ -39,7 +39,7 @@ def on_startup() -> None:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "FactorySight AI"}
+    return {"status": "ok", "service": "Martinrea FactorySight QA"}
 
 
 @app.get("/webcam/start")

@@ -24,15 +24,15 @@ export default function Dashboard({ onOpenLive }: Props) {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 rounded-md border border-factory-line bg-white p-5 shadow-panel lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-factory-ink">Quality cell status</h2>
+          <h2 className="text-xl font-semibold text-factory-ink">Martinrea FactorySight QA Cell</h2>
           <p className="mt-1 text-sm text-slate-500">
-            Rule-based OpenCV inspection with measurement, hole, scratch, and rotation checks.
+            Fast OpenCV inspection that checks part presence, size, shape profile, and material color cue.
           </p>
         </div>
         <button
           type="button"
           onClick={onOpenLive}
-          className="inline-flex h-10 items-center gap-2 rounded-md bg-factory-ink px-4 text-sm font-semibold text-white hover:bg-slate-700"
+          className="inline-flex h-10 items-center gap-2 rounded-md bg-factory-blue px-4 text-sm font-semibold text-white hover:bg-factory-navy"
         >
           <Camera className="h-4 w-4" />
           Open live inspection

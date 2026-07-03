@@ -31,9 +31,9 @@ export default function Settings() {
   return (
     <div className="max-w-4xl space-y-4">
       <div className="rounded-md border border-factory-line bg-white p-5 shadow-panel">
-        <h2 className="text-lg font-semibold text-factory-ink">Inspection tolerance configuration</h2>
+        <h2 className="text-lg font-semibold text-factory-ink">Inspection scale configuration</h2>
         <p className="mt-1 text-sm text-slate-500">
-          These values drive the width, height, hole-count, rotation, and pixel-to-mm checks in the OpenCV pipeline.
+          The simplified interview demo uses this value to convert detected part pixel size into millimeters.
         </p>
       </div>
       <TolerancePanel tolerances={tolerances} saving={saving} onSave={handleSave} />

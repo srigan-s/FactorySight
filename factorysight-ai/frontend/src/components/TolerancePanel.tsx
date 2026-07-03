@@ -9,13 +9,7 @@ type Props = {
 };
 
 const fields: Array<{ key: keyof Tolerances; label: string; step: number }> = [
-  { key: "expected_width_mm", label: "Expected width mm", step: 0.1 },
-  { key: "expected_height_mm", label: "Expected height mm", step: 0.1 },
-  { key: "width_tolerance_mm", label: "Width tolerance mm", step: 0.1 },
-  { key: "height_tolerance_mm", label: "Height tolerance mm", step: 0.1 },
-  { key: "required_hole_count", label: "Required holes", step: 1 },
-  { key: "max_rotation_deg", label: "Max rotation deg", step: 0.1 },
-  { key: "pixel_to_mm", label: "Pixel to mm", step: 0.01 },
+  { key: "pixel_to_mm", label: "Pixel-to-mm scale", step: 0.01 },
 ];
 
 export default function TolerancePanel({ tolerances, saving, onSave }: Props) {
@@ -43,7 +37,7 @@ export default function TolerancePanel({ tolerances, saving, onSave }: Props) {
             <input
               type="number"
               step={field.step}
-              min={field.key === "required_hole_count" ? 0 : 0.01}
+              min={0.01}
               value={draft[field.key]}
               onChange={(event) =>
                 setDraft((current) => ({
@@ -62,7 +56,7 @@ export default function TolerancePanel({ tolerances, saving, onSave }: Props) {
         className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-factory-ink px-4 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-60"
       >
         <Save className="h-4 w-4" />
-        {saving ? "Saving" : "Save tolerances"}
+        {saving ? "Saving" : "Save scale"}
       </button>
     </form>
   );

@@ -1,6 +1,7 @@
-import { BarChart3, Camera, History, Settings, ShieldCheck } from "lucide-react";
+import { BarChart3, Camera, History, Home, Settings } from "lucide-react";
+import martinreaLogo from "../assets/martinrea.png";
 
-export type AppPage = "dashboard" | "live" | "history" | "settings";
+export type AppPage = "intro" | "dashboard" | "live" | "history" | "settings";
 
 type Props = {
   currentPage: AppPage;
@@ -8,6 +9,7 @@ type Props = {
 };
 
 const navItems = [
+  { id: "intro" as const, label: "Overview", icon: Home },
   { id: "dashboard" as const, label: "Dashboard", icon: BarChart3 },
   { id: "live" as const, label: "Live", icon: Camera },
   { id: "history" as const, label: "History", icon: History },
@@ -16,16 +18,14 @@ const navItems = [
 
 export default function Sidebar({ currentPage, onNavigate }: Props) {
   return (
-    <aside className="hidden min-h-screen w-64 shrink-0 border-r border-slate-800 bg-factory-ink text-white md:block">
+    <aside className="hidden min-h-screen w-72 shrink-0 border-r border-slate-800 bg-factory-navy text-white md:block">
       <div className="flex h-full flex-col">
-        <div className="border-b border-slate-800 px-5 py-6">
-          <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-md bg-factory-cyan">
-              <ShieldCheck className="h-6 w-6" />
-            </div>
+        <div className="border-b border-white/10 px-5 py-6">
+          <div className="flex items-center gap-4">
+            <img src={martinreaLogo} alt="Martinrea logo" className="h-12 w-12 rounded-md bg-white object-contain p-1" />
             <div>
-              <p className="text-lg font-semibold">FactorySight</p>
-              <p className="text-xs uppercase tracking-[0.22em] text-slate-400">AI Station</p>
+              <p className="text-lg font-semibold">FactorySight QA</p>
+              <p className="text-xs uppercase tracking-[0.22em] text-slate-400">Martinrea Demo</p>
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@ export default function Sidebar({ currentPage, onNavigate }: Props) {
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 className={`flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-medium transition ${
-                  active ? "bg-white text-factory-ink" : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  active ? "bg-white text-factory-ink" : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <Icon className="h-5 w-5" />
@@ -48,8 +48,8 @@ export default function Sidebar({ currentPage, onNavigate }: Props) {
             );
           })}
         </nav>
-        <div className="border-t border-slate-800 px-5 py-4 text-xs text-slate-400">
-          Edge CV quality enforcement
+        <div className="border-t border-white/10 px-5 py-4 text-xs leading-5 text-slate-400">
+          Python + OpenCV edge QA inspection
         </div>
       </div>
     </aside>

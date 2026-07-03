@@ -11,7 +11,7 @@ export default function KPICards({ kpis }: Props) {
       label: "Total inspections",
       value: kpis?.total_inspections ?? 0,
       icon: SearchCheck,
-      accent: "text-factory-cyan",
+      accent: "text-factory-blue",
     },
     {
       label: "Pass rate",
@@ -20,7 +20,7 @@ export default function KPICards({ kpis }: Props) {
       accent: "text-emerald-600",
     },
     {
-      label: "Defect rate",
+      label: "Reject rate",
       value: `${kpis?.defect_rate ?? 0}%`,
       icon: AlertTriangle,
       accent: "text-red-600",
@@ -38,10 +38,10 @@ export default function KPICards({ kpis }: Props) {
       accent: "text-amber-600",
     },
     {
-      label: "Top defect",
+      label: "Top check",
       value: kpis?.most_common_defect?.replaceAll("_", " ") ?? "none",
       icon: Gauge,
-      accent: "text-indigo-600",
+      accent: "text-factory-blue",
     },
   ];
 
@@ -50,7 +50,7 @@ export default function KPICards({ kpis }: Props) {
       {cards.map((card) => {
         const Icon = card.icon;
         return (
-          <section key={card.label} className="rounded-md border border-factory-line bg-white p-5 shadow-panel">
+          <section key={card.label} className="rounded-md border border-factory-line bg-white p-5 shadow-panel transition hover:border-factory-blue/40">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-slate-500">{card.label}</p>

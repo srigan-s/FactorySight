@@ -25,8 +25,9 @@ class WebcamStream:
             if not capture.isOpened():
                 capture.release()
                 return False
-            capture.set(cv2.CAP_PROP_FRAME_WIDTH, 960)
-            capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 540)
+            capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+            capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 360)
+            capture.set(cv2.CAP_PROP_FPS, 30)
             self._capture = capture
             return True
 

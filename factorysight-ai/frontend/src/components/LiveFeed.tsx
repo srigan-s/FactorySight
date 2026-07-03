@@ -15,14 +15,16 @@ export default function LiveFeed({ frame, running, loading, onStart, onStop, onR
     <section className="rounded-md border border-factory-line bg-white p-4 shadow-panel">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-factory-ink">Processed camera frame</h2>
-          <p className="text-sm text-slate-500">{running ? "Camera stream active" : "Camera stream stopped"}</p>
+          <h2 className="text-lg font-semibold text-factory-ink">Factory QA vision station</h2>
+          <p className="text-sm text-slate-500">
+            {running ? "Camera stream active" : "Place one workpiece in the inspection zone"}
+          </p>
         </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={running ? onStop : onStart}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-factory-ink px-4 text-sm font-semibold text-white hover:bg-slate-700"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-factory-blue px-4 text-sm font-semibold text-white hover:bg-factory-navy"
           >
             {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             {running ? "Stop" : "Start"}
@@ -34,7 +36,7 @@ export default function LiveFeed({ frame, running, loading, onStart, onStop, onR
             className="inline-flex h-10 items-center gap-2 rounded-md border border-factory-line bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
           >
             <RefreshCcw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            Frame
+            Inspect
           </button>
           <button
             type="button"
@@ -43,7 +45,7 @@ export default function LiveFeed({ frame, running, loading, onStart, onStop, onR
             className="inline-flex h-10 items-center gap-2 rounded-md border border-factory-line bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
-            Log
+            Save
           </button>
         </div>
       </div>
